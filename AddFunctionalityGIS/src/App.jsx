@@ -11,13 +11,14 @@ import Administration from "./components/5.AdministrationPage/5.0 Administration
 import Layout from "./components/2.NavbarPage/2.0 Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
-import AllToolContainer from "./components/4.NetworkPage/4.1 AllToolContainer/4.1 AllToolContainerMain";
+// import AllToolContainer from "./components/4.NetworkPage/4.1 AllToolContainer/4.1 AllToolContainerMain";
 import GISToolInterface from "./components/4.NetworkPage/4.1 AllToolContainer/GISToolInterface";
-import AllToolCard from "./components/AllTooCard";
-import AllTools from "./components/AllTools";
+// import AllToolCard from "./components/AllTooCard";
+// import AllTools from "./components/AllTools";
 import WorkingMeasurementMap from "./components/WorkingMeasurementMap";
 import QuickMapAccess from "./components/QuickMapAccess";
-import GISProfessionalDashboard from "./components/GISProfessionalDashboard";
+// import GISProfessionalDashboard from "./components/GISProfessionalDashboard";
+import ModernGISProfessionalDashboard from "./components/ModernGISProfessionalDashboard";
 
 export default function App() {
   const dispatch = useDispatch();
@@ -54,14 +55,14 @@ export default function App() {
           }
         />
 
-        <Route
+        {/* <Route
           path="/network/allToolContainer"
           element={
             <ProtectedRoute>
               <AllToolContainer />
             </ProtectedRoute>
           }
-        />
+        /> */}
 
         <Route
           path="/administration"
@@ -82,22 +83,22 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/allToolCard"
           element={
             <Layout>
               <AllToolCard />
             </Layout>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/allTools"
           element={
             <Layout>
               <AllTools />
             </Layout>
           }
-        />
+        /> */}
 
         <Route
           path="/workingMap"
@@ -107,11 +108,19 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/gisProfessionalDashboard"
           element={
             <ProtectedRoute>
               <GISProfessionalDashboard />
+            </ProtectedRoute>
+          }
+        /> */}
+        <Route
+          path="/modernGisDashboard"
+          element={
+            <ProtectedRoute>
+              <ModernGISProfessionalDashboard />
             </ProtectedRoute>
           }
         />

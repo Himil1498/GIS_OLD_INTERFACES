@@ -109,7 +109,7 @@ import {
   Grid,
   Stack,
   useTheme,
-  alpha
+  alpha,
 } from "@mui/material";
 import {
   Menu as MenuIcon,
@@ -162,13 +162,13 @@ import {
   ContentCopy,
   ViewList,
   ViewModule,
-  Tune
+  Tune,
 } from "@mui/icons-material";
 import useGoogleMapWithIndia from "../../../hooks/useGoogleMapWithIndia";
 import useRegionAccess from "../../../hooks/useRegionAccess";
-import MeasureDistanceComponent from '../../MeasureDistance/MeasureDistanceComponent';
-import WorkingMeasurementMap from '../../WorkingMeasurementMap';
-import GISProfessionalDashboard from '../../GISProfessionalDashboard';
+import MeasureDistanceComponent from "../../MeasureDistance/MeasureDistanceComponent";
+import WorkingMeasurementMap from "../../WorkingMeasurementMap";
+import GISProfessionalDashboard from "../../GISProfessionalDashboard";
 // import MapSearchBox from "../../MapSearchBox";
 
 export default function AllToolContainer({ userData = {} }) {
@@ -181,7 +181,7 @@ export default function AllToolContainer({ userData = {} }) {
     buildings: true,
     terrain: false,
     boundaries: true,
-    infrastructure: true
+    infrastructure: true,
   });
 
   // New state for enhanced features
@@ -196,7 +196,7 @@ export default function AllToolContainer({ userData = {} }) {
   const [currentCoords, setCurrentCoords] = useState({
     lat: 40.7589,
     lng: -73.9851,
-    zoom: 12
+    zoom: 12,
   });
   const [actionHistory, setActionHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -220,43 +220,43 @@ export default function AllToolContainer({ userData = {} }) {
       icon: CropFree,
       name: "Select",
       color: "secondary",
-      shortcut: "S"
+      shortcut: "S",
     },
     {
       id: "polygon",
       icon: Timeline,
       name: "Polygon",
       color: "success",
-      shortcut: "G"
+      shortcut: "G",
     },
     {
       id: "measure",
       icon: Straighten,
       name: "Measure",
       color: "warning",
-      shortcut: "M"
+      shortcut: "M",
     },
     {
       id: "infrastructure",
       icon: Business,
       name: "infra",
       color: "error",
-      shortcut: "I"
+      shortcut: "I",
     },
     {
       id: "elevation",
       icon: Terrain,
       name: "Elevation",
       color: "info",
-      shortcut: "E"
+      shortcut: "E",
     },
     {
       id: "marker",
       icon: Place,
       name: "Marker",
       color: "primary",
-      shortcut: "K"
-    }
+      shortcut: "K",
+    },
   ];
 
   const baseMaps = [
@@ -264,26 +264,26 @@ export default function AllToolContainer({ userData = {} }) {
       id: "satellite",
       name: "Satellite",
       desc: "High-resolution satellite imagery",
-      icon: "🛰️"
+      icon: "🛰️",
     },
     {
       id: "street",
       name: "Street Map",
       desc: "Detailed street and road network",
-      icon: "🗺️"
+      icon: "🗺️",
     },
     {
       id: "terrain",
       name: "Terrain",
       desc: "Topographic and elevation data",
-      icon: "🏔️"
+      icon: "🏔️",
     },
     {
       id: "hybrid",
       name: "Hybrid",
       desc: "Satellite with street labels",
-      icon: "🌐"
-    }
+      icon: "🌐",
+    },
   ];
 
   const infrastructureTypes = [
@@ -294,7 +294,7 @@ export default function AllToolContainer({ userData = {} }) {
     "Water Systems",
     "Railways & Transit",
     "Airports & Ports",
-    "Telecommunications"
+    "Telecommunications",
   ];
 
   const sampleSearchSuggestions = [
@@ -302,7 +302,7 @@ export default function AllToolContainer({ userData = {} }) {
     "Central Park",
     "Brooklyn Bridge",
     "Times Square",
-    "Staten Island"
+    "Staten Island",
   ];
 
   const quickActions = [
@@ -310,11 +310,11 @@ export default function AllToolContainer({ userData = {} }) {
     { icon: <Upload />, name: "Import Data", color: "secondary" },
     { icon: <Download />, name: "Export Map", color: "success" },
     { icon: <Share />, name: "Share Project", color: "info" },
-    { icon: <Print />, name: "Print Map", color: "warning" }
+    { icon: <Print />, name: "Print Map", color: "warning" },
   ];
 
   const { mapRef, map, loaded } = useGoogleMapWithIndia({
-    apiKey: import.meta.env.VITE_GOOGLE_MAPS_KEY
+    apiKey: import.meta.env.VITE_GOOGLE_MAPS_KEY,
   });
 
   const { ready, fitMapToAllowedRegions } = useRegionAccess(
@@ -392,7 +392,7 @@ export default function AllToolContainer({ userData = {} }) {
       id: Date.now(),
       name: `Bookmark ${bookmarks.length + 1}`,
       coords: currentCoords,
-      timestamp: new Date().toLocaleString()
+      timestamp: new Date().toLocaleString(),
     };
     setBookmarks((prev) => [...prev, bookmark]);
     addNotification("Location bookmarked", "success");
@@ -424,7 +424,7 @@ export default function AllToolContainer({ userData = {} }) {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            width: "100%"
+            width: "100%",
           }}
         >
           <CircularProgress size={60} sx={{ mb: 2 }} />
@@ -442,7 +442,7 @@ export default function AllToolContainer({ userData = {} }) {
       sx={{
         display: "flex",
         height: "100vh",
-        bgcolor: darkMode ? "grey.900" : "grey.100"
+        bgcolor: darkMode ? "grey.900" : "grey.100",
       }}
     >
       {/* Loading Backdrop */}
@@ -461,7 +461,7 @@ export default function AllToolContainer({ userData = {} }) {
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
           bgcolor: darkMode ? "grey.900" : "primary.dark",
-          backdropFilter: "blur(10px)"
+          backdropFilter: "blur(10px)",
         }}
       >
         <Toolbar>
@@ -504,7 +504,7 @@ export default function AllToolContainer({ userData = {} }) {
                     <InputAdornment position="start">
                       <SearchIcon />
                     </InputAdornment>
-                  )
+                  ),
                 }}
                 sx={{
                   mr: 2,
@@ -512,13 +512,13 @@ export default function AllToolContainer({ userData = {} }) {
                   "& .MuiOutlinedInput-root": {
                     bgcolor: alpha(theme.palette.common.white, 0.15),
                     "& fieldset": {
-                      borderColor: alpha(theme.palette.common.white, 0.3)
+                      borderColor: alpha(theme.palette.common.white, 0.3),
                     },
                     "& input": { color: "white" },
                     "&:hover fieldset": {
-                      borderColor: alpha(theme.palette.common.white, 0.5)
-                    }
-                  }
+                      borderColor: alpha(theme.palette.common.white, 0.5),
+                    },
+                  },
                 }}
               />
             )}
@@ -534,7 +534,7 @@ export default function AllToolContainer({ userData = {} }) {
                 disabled={historyIndex <= 0}
                 sx={{
                   color: "white",
-                  borderColor: alpha(theme.palette.common.white, 0.3)
+                  borderColor: alpha(theme.palette.common.white, 0.3),
                 }}
               >
                 Undo
@@ -547,7 +547,7 @@ export default function AllToolContainer({ userData = {} }) {
                 disabled={historyIndex >= actionHistory.length - 1}
                 sx={{
                   color: "white",
-                  borderColor: alpha(theme.palette.common.white, 0.3)
+                  borderColor: alpha(theme.palette.common.white, 0.3),
                 }}
               >
                 Redo
@@ -564,7 +564,7 @@ export default function AllToolContainer({ userData = {} }) {
                 }
                 sx={{
                   color: "white",
-                  borderColor: alpha(theme.palette.common.white, 0.3)
+                  borderColor: alpha(theme.palette.common.white, 0.3),
                 }}
               >
                 Import
@@ -578,7 +578,7 @@ export default function AllToolContainer({ userData = {} }) {
                 }
                 sx={{
                   color: "white",
-                  borderColor: alpha(theme.palette.common.white, 0.3)
+                  borderColor: alpha(theme.palette.common.white, 0.3),
                 }}
               >
                 Export
@@ -592,7 +592,7 @@ export default function AllToolContainer({ userData = {} }) {
                 }
                 sx={{
                   color: "white",
-                  borderColor: alpha(theme.palette.common.white, 0.3)
+                  borderColor: alpha(theme.palette.common.white, 0.3),
                 }}
               >
                 Save
@@ -637,8 +637,8 @@ export default function AllToolContainer({ userData = {} }) {
             width: drawerWidth,
             boxSizing: "border-box",
             bgcolor: darkMode ? "grey.900" : "grey.50",
-            borderRight: `1px solid ${alpha(theme.palette.divider, 0.12)}`
-          }
+            borderRight: `1px solid ${alpha(theme.palette.divider, 0.12)}`,
+          },
         }}
       >
         <Toolbar />
@@ -664,7 +664,7 @@ export default function AllToolContainer({ userData = {} }) {
             sx={{
               p: 2,
               mb: 2,
-              bgcolor: alpha(theme.palette.primary.main, 0.1)
+              bgcolor: alpha(theme.palette.primary.main, 0.1),
             }}
           >
             <Grid container spacing={2}>
@@ -704,7 +704,7 @@ export default function AllToolContainer({ userData = {} }) {
                 sx={{
                   display: "grid",
                   gridTemplateColumns: "repeat(2, 1fr)",
-                  gap: 1
+                  gap: 1,
                 }}
               >
                 {drawingTools.map((tool) => (
@@ -726,8 +726,8 @@ export default function AllToolContainer({ userData = {} }) {
                         transition: "all 0.2s",
                         "&:hover": {
                           transform: "translateY(-1px)",
-                          boxShadow: 2
-                        }
+                          boxShadow: 2,
+                        },
                       }}
                     >
                       {tool.name}
@@ -770,15 +770,15 @@ export default function AllToolContainer({ userData = {} }) {
                       justifyContent: "flex-start",
                       textAlign: "left",
                       "&:hover": {
-                        bgcolor: alpha(theme.palette.primary.main, 0.1)
-                      }
+                        bgcolor: alpha(theme.palette.primary.main, 0.1),
+                      },
                     }}
                   >
                     <Box
                       sx={{
                         display: "flex",
                         alignItems: "center",
-                        width: "100%"
+                        width: "100%",
                       }}
                     >
                       <Typography sx={{ mr: 1 }}>{map.icon}</Typography>
@@ -897,91 +897,110 @@ export default function AllToolContainer({ userData = {} }) {
           </Card>
 
           {/* GIS Professional Dashboard */}
-          <Card 
-            sx={{ 
+          <Card
+            sx={{
               mb: 2,
-              background: 'linear-gradient(135deg, #1976D2 0%, #1565C0 100%)',
-              color: 'white',
-              position: 'relative',
-              overflow: 'hidden'
+              background: "linear-gradient(135deg, #1976D2 0%, #1565C0 100%)",
+              color: "white",
+              position: "relative",
+              overflow: "hidden",
             }}
           >
             <Box
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 top: -50,
                 right: -50,
                 width: 100,
                 height: 100,
-                borderRadius: '50%',
-                background: 'rgba(255, 255, 255, 0.1)',
-                zIndex: 0
+                borderRadius: "50%",
+                background: "rgba(255, 255, 255, 0.1)",
+                zIndex: 0,
               }}
             />
             <CardHeader
               title={
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   <MapIcon sx={{ fontSize: 28 }} />
                   <Box>
-                    <Typography variant="h6" component="div" sx={{ fontWeight: 'bold' }}>
+                    <Typography
+                      variant="h6"
+                      component="div"
+                      sx={{ fontWeight: "bold" }}
+                    >
                       GIS Professional Dashboard
                     </Typography>
-                    <Chip 
-                      label="Advanced" 
-                      size="small" 
-                      sx={{ 
-                        bgcolor: 'rgba(255, 255, 255, 0.2)', 
-                        color: 'white',
-                        fontSize: '0.7rem',
-                        mt: 0.5
-                      }} 
+                    <Chip
+                      label="Advanced"
+                      size="small"
+                      sx={{
+                        bgcolor: "rgba(255, 255, 255, 0.2)",
+                        color: "white",
+                        fontSize: "0.7rem",
+                        mt: 0.5,
+                      }}
                     />
                   </Box>
                 </Box>
               }
-              sx={{ pb: 1, position: 'relative', zIndex: 1 }}
+              sx={{ pb: 1, position: "relative", zIndex: 1 }}
             />
-            <CardContent sx={{ pt: 0, position: 'relative', zIndex: 1 }}>
+            <CardContent sx={{ pt: 0, position: "relative", zIndex: 1 }}>
               <Typography variant="body2" sx={{ mb: 2, opacity: 0.9 }}>
-                Professional-grade measurement and analysis tools with enhanced functionality
+                Professional-grade measurement and analysis tools with enhanced
+                functionality
               </Typography>
-              
+
               <Button
                 variant="contained"
                 fullWidth
                 startIcon={<Timeline />}
                 onClick={() => setAdvancedDashboardDialog(true)}
                 sx={{
-                  bgcolor: 'rgba(255, 255, 255, 0.15)',
-                  color: 'white',
-                  fontWeight: 'bold',
+                  bgcolor: "rgba(255, 255, 255, 0.15)",
+                  color: "white",
+                  fontWeight: "bold",
                   py: 1.5,
                   borderRadius: 2,
-                  backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  transition: 'all 0.3s ease',
-                  '&:hover': {
-                    bgcolor: 'rgba(255, 255, 255, 0.25)',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.3)'
-                  }
+                  backdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    bgcolor: "rgba(255, 255, 255, 0.25)",
+                    transform: "translateY(-2px)",
+                    boxShadow: "0 8px 25px rgba(0, 0, 0, 0.3)",
+                  },
                 }}
               >
                 Launch Dashboard
               </Button>
-              
-              <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between' }}>
-                <Box sx={{ textAlign: 'center' }}>
-                  <Typography variant="h6" sx={{ fontWeight: 'bold' }}>12</Typography>
-                  <Typography variant="caption" sx={{ opacity: 0.8 }}>Tools</Typography>
+
+              <Box
+                sx={{ mt: 2, display: "flex", justifyContent: "space-between" }}
+              >
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+                    12
+                  </Typography>
+                  <Typography variant="caption" sx={{ opacity: 0.8 }}>
+                    Tools
+                  </Typography>
                 </Box>
-                <Box sx={{ textAlign: 'center' }}>
-                  <Typography variant="h6" sx={{ fontWeight: 'bold' }}>∞</Typography>
-                  <Typography variant="caption" sx={{ opacity: 0.8 }}>Precision</Typography>
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+                    ∞
+                  </Typography>
+                  <Typography variant="caption" sx={{ opacity: 0.8 }}>
+                    Precision
+                  </Typography>
                 </Box>
-                <Box sx={{ textAlign: 'center' }}>
-                  <Typography variant="h6" sx={{ fontWeight: 'bold' }}>PRO</Typography>
-                  <Typography variant="caption" sx={{ opacity: 0.8 }}>Grade</Typography>
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+                    PRO
+                  </Typography>
+                  <Typography variant="caption" sx={{ opacity: 0.8 }}>
+                    Grade
+                  </Typography>
                 </Box>
               </Box>
             </CardContent>
@@ -996,7 +1015,7 @@ export default function AllToolContainer({ userData = {} }) {
           flexGrow: 1,
           p: 0,
           ml: sidebarOpen ? 0 : `-${drawerWidth}px`,
-          transition: "margin 0.3s ease-in-out"
+          transition: "margin 0.3s ease-in-out",
         }}
       >
         <Toolbar />
@@ -1013,7 +1032,7 @@ export default function AllToolContainer({ userData = {} }) {
             sx={{
               flex: 1,
               minWidth: 0,
-              height: "100%"
+              height: "100%",
             }}
           />
         </Box>
@@ -1044,40 +1063,40 @@ export default function AllToolContainer({ userData = {} }) {
       {measurementDialog && (
         <Box
           sx={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
-            bgcolor: 'rgba(0,0,0,0.8)',
+            bgcolor: "rgba(0,0,0,0.8)",
             zIndex: 2000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
           <Box
             sx={{
-              width: '95vw',
-              height: '95vh',
-              bgcolor: 'background.paper',
+              width: "95vw",
+              height: "95vh",
+              bgcolor: "background.paper",
               borderRadius: 2,
-              position: 'relative',
-              overflow: 'hidden'
+              position: "relative",
+              overflow: "hidden",
             }}
           >
             <IconButton
               onClick={() => setMeasurementDialog(false)}
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 top: 8,
                 right: 8,
                 zIndex: 2001,
-                bgcolor: 'error.main',
-                color: 'white',
-                '&:hover': {
-                  bgcolor: 'error.dark'
-                }
+                bgcolor: "error.main",
+                color: "white",
+                "&:hover": {
+                  bgcolor: "error.dark",
+                },
               }}
             >
               <Close />
@@ -1113,7 +1132,7 @@ export default function AllToolContainer({ userData = {} }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                bgcolor: "grey.50"
+                bgcolor: "grey.50",
               }}
             >
               <Typography variant="body2" color="text.secondary">
@@ -1287,50 +1306,54 @@ export default function AllToolContainer({ userData = {} }) {
       {advancedDashboardDialog && (
         <Box
           sx={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
-            bgcolor: 'rgba(0,0,0,0.9)',
+            bgcolor: "rgba(0,0,0,0.9)",
             zIndex: 2000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
           <Box
             sx={{
-              width: '98vw',
-              height: '98vh',
-              bgcolor: 'background.paper',
+              width: "98vw",
+              height: "98vh",
+              bgcolor: "background.paper",
               borderRadius: 3,
-              position: 'relative',
-              overflow: 'hidden',
-              boxShadow: '0 25px 50px rgba(0,0,0,0.5)'
+              position: "relative",
+              overflow: "hidden",
+              boxShadow: "0 25px 50px rgba(0,0,0,0.5)",
             }}
           >
             {/* Dashboard Header */}
             <Box
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 top: 0,
                 left: 0,
                 right: 0,
                 height: 60,
-                background: 'linear-gradient(135deg, #1976D2 0%, #1565C0 100%)',
-                color: 'white',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
+                background: "linear-gradient(135deg, #1976D2 0%, #1565C0 100%)",
+                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
                 px: 3,
-                zIndex: 2001
+                zIndex: 2001,
               }}
             >
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                 <MapIcon sx={{ fontSize: 32 }} />
                 <Box>
-                  <Typography variant="h5" component="div" sx={{ fontWeight: 'bold' }}>
+                  <Typography
+                    variant="h5"
+                    component="div"
+                    sx={{ fontWeight: "bold" }}
+                  >
                     GIS Professional Dashboard
                   </Typography>
                   <Typography variant="body2" sx={{ opacity: 0.9 }}>
@@ -1338,24 +1361,24 @@ export default function AllToolContainer({ userData = {} }) {
                   </Typography>
                 </Box>
               </Box>
-              
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Chip 
-                  label="Pro Version" 
-                  sx={{ 
-                    bgcolor: 'rgba(255, 255, 255, 0.2)', 
-                    color: 'white',
-                    fontWeight: 'bold'
-                  }} 
+
+              <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                <Chip
+                  label="Pro Version"
+                  sx={{
+                    bgcolor: "rgba(255, 255, 255, 0.2)",
+                    color: "white",
+                    fontWeight: "bold",
+                  }}
                 />
                 <IconButton
                   onClick={() => setAdvancedDashboardDialog(false)}
                   sx={{
-                    bgcolor: 'rgba(255, 255, 255, 0.1)',
-                    color: 'white',
-                    '&:hover': {
-                      bgcolor: 'rgba(255, 255, 255, 0.2)'
-                    }
+                    bgcolor: "rgba(255, 255, 255, 0.1)",
+                    color: "white",
+                    "&:hover": {
+                      bgcolor: "rgba(255, 255, 255, 0.2)",
+                    },
                   }}
                 >
                   <Close />
@@ -1366,12 +1389,12 @@ export default function AllToolContainer({ userData = {} }) {
             {/* GIS Professional Dashboard Component */}
             <Box
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 top: 60,
                 left: 0,
                 right: 0,
                 bottom: 0,
-                overflow: 'hidden'
+                overflow: "hidden",
               }}
             >
               <GISProfessionalDashboard />

@@ -60,7 +60,7 @@ export default function Network() {
             </CardActions>
           </Card>
         </Grid>
-
+{/* 
         <Grid item xs={12} md={6} lg={4}>
           <Card
             sx={{
@@ -93,7 +93,7 @@ export default function Network() {
               </Button>
             </CardActions>
           </Card>
-        </Grid>
+        </Grid> */}
       </Grid>
 
       {/* Legacy Tools */}
@@ -102,7 +102,7 @@ export default function Network() {
       </Typography>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        {/* <Grid item xs={12} md={6}>
           <Card sx={{ opacity: 0.7 }}>
             <CardActionArea onClick={() => navigate("/allToolCard")}>
               <CardContent>
@@ -119,7 +119,7 @@ export default function Network() {
               </CardContent>
             </CardActionArea>
           </Card>
-        </Grid>
+        </Grid> */}
 
         <Grid item xs={12} md={6}>
           <Card sx={{ opacity: 0.7 }}>

@@ -208,12 +208,48 @@ const AddLocationForm = ({
   const renderFormContent = () => {
     return (
       <Grid container spacing={3}>
-        {/* Basic Information Section */}
+        {/* Enhanced Basic Information Section */}
         <Grid item xs={12}>
-          <Typography variant="h6" gutterBottom sx={{ color: 'primary.main', fontWeight: 'bold', mb: 2 }}>
-            <Info sx={{ mr: 1, verticalAlign: 'middle' }} />
-            Basic Information
-          </Typography>
+          <Card 
+            sx={{ 
+              mb: 2, 
+              background: 'linear-gradient(135deg, rgba(25, 118, 210, 0.05) 0%, rgba(25, 118, 210, 0.02) 100%)',
+              border: '2px solid rgba(25, 118, 210, 0.1)',
+              borderRadius: 3,
+              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+              '&:hover': {
+                transform: 'translateY(-2px)',
+                boxShadow: '0 8px 30px rgba(25, 118, 210, 0.12)',
+                border: '2px solid rgba(25, 118, 210, 0.2)',
+              }
+            }}
+          >
+            <CardContent sx={{ pb: 1 }}>
+              <Typography 
+                variant="h6" 
+                sx={{ 
+                  color: 'primary.main', 
+                  fontWeight: 'bold', 
+                  mb: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  fontSize: '1.1rem'
+                }}
+              >
+                <Info sx={{ mr: 1.5, fontSize: '1.3rem' }} />
+                Basic Information
+                <Box 
+                  sx={{
+                    ml: 'auto',
+                    width: 40,
+                    height: 3,
+                    background: 'linear-gradient(90deg, #1976d2, #42a5f5)',
+                    borderRadius: 2
+                  }}
+                />
+              </Typography>
+            </CardContent>
+          </Card>
         </Grid>
         
         <Grid item xs={12}>
@@ -223,13 +259,31 @@ const AddLocationForm = ({
             value={formData.name}
             onChange={(e) => handleInputChange('name', e.target.value)}
             error={!!errors.name}
-            helperText={errors.name}
+            helperText={errors.name || 'Enter a descriptive name for this location'}
             required
             variant="outlined"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                borderRadius: 2,
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  boxShadow: '0 0 0 3px rgba(25, 118, 210, 0.1)',
+                },
+                '&.Mui-focused': {
+                  boxShadow: '0 0 0 3px rgba(25, 118, 210, 0.2)',
+                  '& fieldset': {
+                    borderWidth: '2px',
+                  },
+                },
+              },
+              '& .MuiInputLabel-root': {
+                fontWeight: 500,
+              },
+            }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <LocationOn color="primary" />
+                  <LocationOn color="primary" sx={{ fontSize: '1.3rem' }} />
                 </InputAdornment>
               )
             }}
@@ -745,40 +799,86 @@ const AddLocationForm = ({
         </IconButton>
       </DialogTitle>
       
-      <DialogContent sx={{ p: 0, maxHeight: '70vh' }}>
-        {/* Form Content */}
-        <Box sx={{ p: 3 }}>
+      <DialogContent sx={{ p: 0, maxHeight: '80vh' }}>
+        {/* Enhanced Form Content with better spacing */}
+        <Box sx={{ 
+          p: { xs: 2, sm: 3 }, 
+          background: 'linear-gradient(145deg, #f8f9ff 0%, #ffffff 100%)',
+          minHeight: '100%'
+        }}>
           {formSubmitted && Object.keys(errors).length > 0 && (
             <Alert 
               severity="error" 
-              sx={{ mb: 3 }}
+              sx={{ 
+                mb: 3,
+                borderRadius: 3,
+                boxShadow: '0 4px 20px rgba(244, 67, 54, 0.15)',
+                '& .MuiAlert-icon': {
+                  fontSize: '1.5rem'
+                }
+              }}
               action={(
                 <IconButton
                   aria-label="close"
                   color="inherit"
                   size="small"
                   onClick={() => setFormSubmitted(false)}
+                  sx={{
+                    '&:hover': {
+                      backgroundColor: 'rgba(255, 255, 255, 0.2)'
+                    }
+                  }}
                 >
                   <Close fontSize="inherit" />
                 </IconButton>
               )}
             >
-              Please fix the highlighted fields before continuing.
+              <Typography variant="body2" fontWeight="medium">
+                Please fix the highlighted fields before continuing.
+              </Typography>
             </Alert>
           )}
           
           {boundaryCheckResult === false && (
             <Alert 
               severity="warning" 
-              sx={{ mb: 3 }}
+              sx={{ 
+                mb: 3,
+                borderRadius: 3,
+                boxShadow: '0 4px 20px rgba(255, 152, 0, 0.15)',
+                border: '2px solid rgba(255, 152, 0, 0.3)',
+                '& .MuiAlert-icon': {
+                  fontSize: '1.5rem'
+                }
+              }}
               variant="outlined"
               icon={<LocationOn />}
             >
-              This location appears to be outside India's boundaries. Please verify the coordinates are correct.
+              <Typography variant="body2" fontWeight="medium">
+                This location appears to be outside India's boundaries. Please verify the coordinates are correct.
+              </Typography>
             </Alert>
           )}
           
-          <Box sx={{ maxHeight: 'calc(70vh - 160px)', overflow: 'auto' }}>
+          <Box sx={{ 
+            maxHeight: 'calc(80vh - 200px)', 
+            overflow: 'auto',
+            pr: 1,
+            '&::-webkit-scrollbar': {
+              width: '8px',
+            },
+            '&::-webkit-scrollbar-track': {
+              background: 'rgba(0,0,0,0.05)',
+              borderRadius: '10px',
+            },
+            '&::-webkit-scrollbar-thumb': {
+              background: 'linear-gradient(45deg, #1976d2, #42a5f5)',
+              borderRadius: '10px',
+              '&:hover': {
+                background: 'linear-gradient(45deg, #1565c0, #1e88e5)',
+              },
+            },
+          }}>
             {renderFormContent()}
           </Box>
         </Box>
